@@ -1,0 +1,8 @@
+#!name = Tailscale 内网与文件共享分流
+#!desc = 将 Tailscale 虚拟网段 (100.64.0.0/10) 与 MagicDNS (*.ts.net) 路由至 PROXY 策略。注意：Loon 插件 [Rule] 仅支持 DIRECT/REJECT/PROXY，请确保主配置中引入了 Tailscale 节点，或直接在 Loon 规则中将 100.64.0.0/10 指向 Tailscale 节点。
+#!author = Fangchunye
+#!system = iOS,iPadOS,macOS
+
+[Rule]
+IP-CIDR, 100.64.0.0/10, PROXY, no-resolve
+DOMAIN-SUFFIX, ts.net, PROXY
